@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JCC Travels | Site Architecture</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+        :root {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #e2e8f0;
+            --accent: #00f3ff;
+            --line: #334155;
+            --whatsapp: #25D366;
+            --nav-badge: #6366f1;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            background-image: radial-gradient(#1e293b 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .blueprint-container {
+            max-width: 1000px;
+            width: 100%;
+            position: relative;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            border-bottom: 2px solid var(--line);
+            padding-bottom: 20px;
+        }
+
+        .agency-tag {
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .meta { display: flex; justify-content: center; gap: 20px; font-size: 0.9rem; opacity: 0.7; flex-wrap: wrap; }
+        .meta span { background: var(--card-bg); padding: 5px 15px; border-radius: 20px; border: 1px solid var(--line); margin-bottom: 5px; }
+
+        /* TREE STRUCTURE */
+        .tree {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .node {
+            background: var(--card-bg);
+            border: 1px solid var(--line);
+            padding: 20px;
+            border-radius: 12px;
+            width: 320px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .node:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 15px 40px rgba(0, 243, 255, 0.1);
+        }
+
+        .node h3 { color: var(--accent); font-size: 1rem; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+        .node p { font-size: 0.85rem; opacity: 0.8; line-height: 1.5; font-weight: 600; margin-bottom: 10px; }
+        .node ul { text-align: left; margin-top: 10px; padding-left: 20px; font-size: 0.8rem; opacity: 0.7; }
+        .node li { margin-bottom: 5px; }
+
+        /* SPECIAL NODES */
+        .wa-node { border-color: var(--whatsapp); }
+        .wa-node h3 { color: var(--whatsapp); }
+
+        .nav-link-badge {
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            background-color: var(--nav-badge);
+            color: white;
+            font-size: 0.6rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            font-weight: bold;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* CONNECTORS */
+        .connector { width: 2px; height: 40px; background: var(--line); }
+        .branch { display: flex; gap: 20px; position: relative; justify-content: center; flex-wrap: wrap; }
+        .branch::before { content: ''; position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 80%; height: 2px; background: var(--line); z-index: -1; }
+        .branch-connector { position: absolute; top: -20px; left: 50%; height: 20px; width: 2px; background: var(--line); }
+
+        /* LEGEND */
+        .legend {
+            margin-top: 60px;
+            border-top: 2px solid var(--line);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            opacity: 0.5;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 768px) {
+            body { padding: 20px; }
+            h1 { font-size: 1.8rem; }
+            
+            .node { width: 100%; max-width: 320px; }
+            
+            .branch { 
+                flex-direction: column; 
+                align-items: center; 
+                gap: 40px; /* Space for connectors */
+            }
+
+            /* Adjust branch connectors for vertical layout */
+            .branch::before { 
+                display: none; /* Hide horizontal line */
+            }
+            
+            .branch-connector {
+                display: none; /* Hide top vertical connector */
+            }
+
+            /* Add individual connectors between stacked branch nodes */
+            .branch .node:not(:last-child)::after {
+                content: '';
+                position: absolute;
+                bottom: -42px; /* Position below node */
+                left: 50%;
+                transform: translateX(-50%);
+                width: 2px;
+                height: 40px;
+                background: var(--line);
+                z-index: -1;
+            }
+            
+            /* Special adjustment for the first node in branch to connect to parent */
+             .branch::after {
+                content: '';
+                position: absolute;
+                top: -40px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 2px;
+                height: 40px;
+                background: var(--line);
+            }
+
+            .legend { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blueprint-container">
+        
+        <div class="header">
+            <span class="agency-tag">Designed by SYRO</span>
+            <h1>Site Architecture: JCC Travels</h1>
+            <div class="meta">
+                <span>Client: JCC Natural Holding</span>
+                <span>Type: Single Page App (SPA)</span>
+            </div>
+        </div>
+
+        <div class="tree">
+            
+            <!-- GLOBAL FLOATING ELEMENT -->
+            <div class="node wa-node">
+                <h3>🟢 Global Element</h3>
+                <p>Visible on ALL Sections</p>
+                <ul>
+                    <li>Floating WhatsApp Button</li>
+                    <li>Sticky Navigation Bar</li>
+                </ul>
+            </div>
+
+            <div class="connector"></div>
+
+            <!-- LEVEL 1: HOME -->
+            <div class="node" style="border-color: var(--accent);">
+                <div class="nav-link-badge">Nav: Home</div>
+                <h3>01. Home / Hero</h3>
+                <p>The First Impression</p>
+                <ul>
+                    <li>Cinematic Background Slider</li>
+                    <li>Tag Line</li>
+                    <li>Main Headline</li>
+                    <li>Primary CTA: "View Packages"</li>
+                    <li>Secondary CTA: "Our Services"</li>
+                </ul>
+            </div>
+
+            <div class="connector"></div>
+
+            <!-- LEVEL 2: INTRO -->
+            <div class="node">
+                <div class="nav-link-badge">Nav: About</div>
+                <h3>02. Trust & Intro</h3>
+                <p>Building Credibility</p>
+                <ul>
+                    <li>Company Overview</li>
+                    <li>Badge: Licensed Operator</li>
+                    <li>Badge: German Guides</li>
+                </ul>
+            </div>
+
+            <div class="connector"></div>
+
+            <!-- LEVEL 3: BRANCHES -->
+            <div style="position: relative; width: 100%; display: flex; justify-content: center;">
+                <div class="branch-connector"></div>
+                <div class="branch">
+                    <!-- Service Branch -->
+                    <div class="node">
+                        <div class="nav-link-badge">Nav: Services</div>
+                        <h3>03. Services</h3>
+                        <p>What We Do</p>
+                        <ul>
+                            <li>Transport Logistics</li>
+                            <li>Inbound Tourism</li>
+                        </ul>
+                    </div>
+
+                    <!-- Package Branch -->
+                    <div class="node" style="border-color: #ffae00;">
+                        <div class="nav-link-badge">Nav: Tours</div>
+                        <h3>04. Tour Packages</h3>
+                        <p>The Main Product</p>
+                        <ul>
+                            <li>Soul of Lanka (Cultural)</li>
+                            <li>Undiscovered Lanka (Adventure)</li>
+                            <li><strong>Feature:</strong> Popup Detail View</li>
+                            <li><strong>Action:</strong> "Book via WhatsApp"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="connector"></div>
+
+            <!-- LEVEL 4: FOOTER (No Form) -->
+            <div class="node">
+                <div class="nav-link-badge">Nav: Contact</div>
+                <h3>05. Footer</h3>
+                <p>Direct Communication</p>
+                <ul>
+                    <li>Phone Numbers, Email & Address</li>
+                    <li>Google Map Location</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="legend">
+            <div>CONFIDENTIAL PROJECT BLUEPRINT</div>
+            <div>© 2026 SYRO</div>
+        </div>
+
+    </div>
+
+</body>
+</html>
